@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J3M - AI Textbook to Audio Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+    <!-- Dynamic Background (unique per load) -->
+    <div class="bg-scape" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="blob b4"></span>
+        <span class="blob b5"></span>
+        <span class="blob b6"></span>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>J3M</h2>
+            </div>
+            <div class="nav-menu">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-robot"></i>
+                    <span>AI-Powered</span>
+                </div>
+                <h1 class="hero-title">J3M - AI Textbook to Audio Generator</h1>
+                <p class="hero-tagline">Turn your textbooks into voice with J3M</p>
+                <p class="hero-description">
+                    Transform any textbook content into natural-sounding audio with our advanced AI technology. 
+                    Perfect for students, professionals, and anyone who prefers learning through listening.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Texts Converted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Languages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="scrollToChat()">
+                        <i class="fas fa-play"></i>
+                        Start Converting
+                    </button>
+                    <button class="btn-secondary" onclick="showDemo()">
+                        <i class="fas fa-eye"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Section -->
+        <section class="chatbot-section">
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="chatbot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chatbot-info">
+                        <h3>J3M Assistant</h3>
+                        <span class="status">Online</span>
+                    </div>
+                </div>
+
+                <div class="chat-window" id="chatWindow">
+                    <!-- Welcome message -->
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>Hello! I'm J3M, your AI assistant for converting textbook content to audio. 
+                            You can choose a PDF using the button next to the mic, or simply paste or type your textbook text below, and I'll generate high-quality audio for you. 
+                            All generated audio can be downloaded as WAV files!</p>
+                            <div class="message-actions">
+                                <button class="play-audio-btn" disabled>
+                                    <i class="fas fa-play"></i> Play Audio
+                                </button>
+                                <button class="download-audio-btn" disabled>
+                                    <i class="fas fa-download"></i> Download Audio
+                                </button>
+                            </div>
+                        </div>
+                        <div class="message-timestamp">Just now</div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <!-- Text Input Section -->
+                    <div class="text-input-section">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="chatInput" 
+                                placeholder="Type your textbook text here or choose a PDF using the button..."
+                                rows="3"
+                            ></textarea>
+                            <div class="input-actions">
+                                <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                                <button class="file-btn" id="fileBtn" title="Choose PDF">
+                                    <i class="fas fa-file-arrow-up"></i>
+                                </button>
+                                <button class="mic-btn" id="micBtn" title="Voice Input">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button class="settings-btn" id="settingsBtn" title="Settings">
+                                    <i class="fas fa-cog"></i>
+                                </button>
+                                <button class="send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-options">
+                            <div class="voice-options" style="display: none;">
+                                <select id="voiceSelect">
+                                    <option value="en-US-Wavenet-D">Male Voice (US)</option>
+                                    <option value="en-US-Wavenet-C">Female Voice (US)</option>
+                                    <option value="en-US-Wavenet-A">Male Voice 2 (US)</option>
+                                    <option value="en-US-Wavenet-B">Male Voice 3 (US)</option>
+                                </select>
+                                <div class="slider-group">
+                                    <label>Speed: <span id="speedValue">1.0</span></label>
+                                    <input type="range" id="speedSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                                </div>
+                                <div class="slider-group">
+                                    <label>Pitch: <span id="pitchValue">1.0</span></label>
+                                    <input type="range" id="pitchSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 J3M. All rights reserved. AI-powered textbook to audio conversion.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="fabBtn" title="Quick Actions">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-btn" onclick="closeModal('settingsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Voice Selection</label>
+                    <select id="modalVoiceSelect">
+                        <option value="en-US-Wavenet-D">Male Voice (US)</option>
+                        <option value="en-US-Wavenet-C">Female Voice (US)</option>
+                        <option value="en-US-Wavenet-A">Male Voice 2 (US)</option>
+                        <option value="en-US-Wavenet-B">Male Voice 3 (US)</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>Speaking Speed: <span id="modalSpeedValue">1.0</span></label>
+                    <input type="range" id="modalSpeedSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+                <div class="setting-group">
+                    <label>Voice Pitch: <span id="modalPitchValue">1.0</span></label>
+                    <input type="range" id="modalPitchSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="autoPlayCheckbox">
+                        Auto-play generated audio
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="darkModeCheckbox">
+                        Dark mode
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                <button class="btn-secondary" onclick="closeModal('settingsModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div class="modal" id="progressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generating Audio</h3>
+            </div>
+            <div class="modal-body">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Processing your text...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

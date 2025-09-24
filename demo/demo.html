@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J3M Demo Content</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .demo-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .demo-title {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .demo-text {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .demo-text:hover {
+            background: #f1f5f9;
+            border-color: #3b82f6;
+        }
+        .copy-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        .copy-btn:hover {
+            background: #2563eb;
+        }
+        .instructions {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>J3M Demo Content</h1>
+    
+    <div class="instructions">
+        <h3>📝 How to Use</h3>
+        <p>Copy any of the sample textbook content below and paste it into the J3M chatbot to test the audio generation simulation. Click on any text block to copy it automatically.</p>
+    </div>
+
+    <div class="demo-section">
+        <h3 class="demo-title">📚 Physics - Newton's Laws of Motion</h3>
+        <div class="demo-text" onclick="copyText(this)">Newton's First Law of Motion states that an object will remain at rest or in uniform motion in a straight line unless acted upon by an external force. This law is also known as the law of inertia. Inertia is the tendency of an object to resist changes in its state of motion.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling)">Copy Text</button>
+    </div>
+
+    <div class="demo-section">
+        <h3 class="demo-title">🧬 Biology - Cell Structure</h3>
+        <div class="demo-text" onclick="copyText(this)">The cell is the basic structural and functional unit of all known living organisms. Cells contain various organelles that perform specific functions. The nucleus contains the cell's genetic material, while mitochondria are responsible for energy production through cellular respiration.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling)">Copy Text</button>
+    </div>
+
+    <div class="demo-section">
+        <h3 class="demo-title">📖 Literature - Shakespeare's Sonnet 18</h3>
+        <div class="demo-text" onclick="copyText(this)">Shall I compare thee to a summer's day? Thou art more lovely and more temperate. Rough winds do shake the darling buds of May, and summer's lease hath all too short a date. Sometime too hot the eye of heaven shines, and often is his gold complexion dimmed.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling)">Copy Text</button>
+    </div>
+
+    <div class="demo-section">
+        <h3 class="demo-title">🔢 Mathematics - Quadratic Formula</h3>
+        <div class="demo-text" onclick="copyText(this)">The quadratic formula is used to solve quadratic equations in the form ax² + bx + c = 0. The formula is x = (-b ± √(b² - 4ac)) / 2a. This formula provides the solutions for any quadratic equation, regardless of whether it can be factored easily.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling)">Copy Text</button>
+    </div>
+
+    <div class="demo-section">
+        <h3 class="demo-title">🌍 History - Ancient Civilizations</h3>
+        <div class="demo-text" onclick="copyText(this)">Ancient civilizations such as Mesopotamia, Egypt, Greece, and Rome laid the foundation for modern society. These civilizations developed writing systems, architectural techniques, mathematical concepts, and philosophical ideas that continue to influence our world today.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling)">Copy Text</button>
+    </div>
+
+    <div class="demo-section">
+        <h3 class="demo-title">💻 Computer Science - Algorithms</h3>
+        <div class="demo-text" onclick="copyText(this)">An algorithm is a finite sequence of well-defined instructions used to solve a class of problems or perform a computation. Algorithms are essential in computer science and are used for data processing, calculation, and automated reasoning.</div>
+        <button class="copy-btn" onclick="copyText(this.previousElementSibling)">Copy Text</button>
+    </div>
+
+    <script>
+        function copyText(element) {
+            const text = element.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                // Show feedback
+                const originalText = element.textContent;
+                element.textContent = '✅ Copied to clipboard!';
+                element.style.background = '#dcfce7';
+                element.style.borderColor = '#16a34a';
+                
+                setTimeout(() => {
+                    element.textContent = originalText;
+                    element.style.background = '';
+                    element.style.borderColor = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                alert('Failed to copy text. Please try again.');
+            });
+        }
+
+        // Add click functionality to all demo text blocks
+        document.querySelectorAll('.demo-text').forEach(block => {
+            block.addEventListener('click', () => copyText(block));
+        });
+    </script>
+</body>
+</html>
